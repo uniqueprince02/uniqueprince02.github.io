@@ -5,9 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0E1330">
   <title>Help &amp; Support</title>
+  <link rel="icon" href="assets/prince-developz-logo.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Prince Developz home">
+        <img src="assets/prince-developz-logo.png" alt="" width="148" height="53">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#games">Games</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
   <main class="wrap">
     <h1>Help &amp; Support</h1>
     <p class="hero-copy">Get help with any Prince Developz game.</p>
@@ -28,16 +41,19 @@
       <p>Open Android Settings, choose Apps, select the game, open Storage, and choose Clear data.</p>
     </section>
 
-    <footer>
-      <nav aria-label="Footer links">
-        <a href="index.html">Games</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="config.json">Config JSON</a>
-      </nav>
-    </footer>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="index.html">Prince Developz <span>© <span id="year"></span></span></a>
+      <nav aria-label="Footer navigation">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Help &amp; Support</a>
+      </nav>
+    </div>
+  </footer>
   <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
     fetch("site.json?v=" + Date.now(), {cache: "no-store"})
       .then((response) => response.json())
       .then((settings) => {

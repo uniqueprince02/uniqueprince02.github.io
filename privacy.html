@@ -1,20 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1>Privacy Policy</h1><p class="muted">Last updated: <span id="date"></span></p>
-<p>This privacy policy applies to the Android apps (<b class="apps">our apps</b>) made by <b class="dev">the developer</b> ("we"). Our apps are free games.</p>
-<h2>Information we collect</h2>
-<p>We do not ask for your name, email, phone number or any account. Your game progress (levels, coins, settings) is saved only on your device.</p>
-<h2>Advertising (Google AdMob)</h2>
-<p>Our apps show ads from Google AdMob. Google may collect and use information such as your device's advertising ID, IP address, approximate location, device information and how you interact with ads, to show ads, measure them and prevent fraud. Learn more: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>. You can reset or delete your advertising ID or opt out of personalised ads in your Android settings (Settings &gt; Google &gt; Ads / Privacy &gt; Ads). Users in the EEA, UK and Switzerland are asked for consent before personalised ads are shown.</p>
-<h2>Third-party services</h2><ul><li><a href="https://policies.google.com/privacy">Google Play Services</a></li><li><a href="https://support.google.com/admob/answer/6128543">Google AdMob</a></li></ul>
-<h2>Children</h2><p>Our apps are not directed at children under 13, and we do not knowingly collect personal information from children.</p>
-<h2>Data deletion</h2><p>All game data is stored on your device. Uninstalling the app deletes it. For any question, email us and we will reply.</p>
-<h2>Changes</h2><p>We may update this policy. Changes are posted on this page.</p>
-<h2>Contact</h2><p>Email: <a class="mail" href="#">email</a></p>
-<p><a href="index.html">Back</a></p></div>
-<script>
-document.getElementById('date').textContent=new Date(document.lastModified).toISOString().slice(0,10);
-fetch('site.json').then(r=>r.json()).then(s=>{document.querySelectorAll('.dev').forEach(e=>e.textContent=s.developerName);
-document.querySelectorAll('.apps').forEach(e=>e.textContent=s.apps.map(a=>a.name).join(', '));
-document.querySelectorAll('.mail').forEach(e=>{e.textContent=s.email;e.href='mailto:'+s.email})});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0E1330">
+  <title>Privacy Policy - Prince Developz</title>
+  <link rel="icon" href="assets/prince-developz-logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Prince Developz home">
+        <img src="assets/prince-developz-logo.png" alt="" width="148" height="53">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#games">Games</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Privacy Policy</h1>
+    <p class="muted">Last updated: <span id="date"></span></p>
+    <p>This privacy policy applies to the Android apps (<b class="apps">our apps</b>) made by <b class="dev">the developer</b> ("we"). Our apps are free games.</p>
+    <h2>Information we collect</h2>
+    <p>We do not ask for your name, email, phone number or any account. Your game progress (levels, coins, settings) is saved only on your device.</p>
+    <h2>Advertising (Google AdMob)</h2>
+    <p>Our apps show ads from Google AdMob. Google may collect and use information such as your device's advertising ID, IP address, approximate location, device information and how you interact with ads, to show ads, measure them and prevent fraud. Learn more: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>. You can reset or delete your advertising ID or opt out of personalised ads in your Android settings (Settings &gt; Google &gt; Ads / Privacy &gt; Ads). Users in the EEA, UK and Switzerland are asked for consent before personalised ads are shown.</p>
+    <h2>Third-party services</h2>
+    <ul><li><a href="https://policies.google.com/privacy">Google Play Services</a></li><li><a href="https://support.google.com/admob/answer/6128543">Google AdMob</a></li></ul>
+    <h2>Children</h2>
+    <p>Our apps are not directed at children under 13, and we do not knowingly collect personal information from children.</p>
+    <h2>Data deletion</h2>
+    <p>All game data is stored on your device. Uninstalling the app deletes it. For any question, email us and we will reply.</p>
+    <h2>Changes</h2>
+    <p>We may update this policy. Changes are posted on this page.</p>
+    <h2>Contact</h2>
+    <p>Email: <a class="mail" href="#">email</a></p>
+    <p><a href="index.html">Back</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="index.html">Prince Developz <span>© <span id="year"></span></span></a>
+      <nav aria-label="Footer navigation">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Help &amp; Support</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("date").textContent = new Date(document.lastModified).toISOString().slice(0, 10);
+    document.getElementById("year").textContent = new Date().getFullYear();
+    fetch("site.json").then((response) => response.json()).then((settings) => {
+      document.querySelectorAll(".dev").forEach((element) => element.textContent = settings.developerName);
+      document.querySelectorAll(".apps").forEach((element) => element.textContent = settings.apps.map((app) => app.name).join(", "));
+      document.querySelectorAll(".mail").forEach((element) => {
+        element.textContent = settings.email;
+        element.href = "mailto:" + settings.email;
+      });
+    });
+  </script>
+</body>
+</html>

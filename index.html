@@ -4,62 +4,131 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0E1330">
-  <title>Prince Developz Games</title>
-  <link rel="icon" href="assets/prince-developz-logo.png">
+  <meta name="description" content="Prince Developz makes free, colorful Android puzzle games. Explore Pouvo Colour Sort and Polar Blast.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prince Developz — Colorful puzzle games">
+  <meta property="og:description" content="Free, colorful Android puzzle games made by Prince Developz.">
+  <meta property="og:url" content="https://uniqueprince02.github.io/">
+  <meta property="og:image" content="https://uniqueprince02.github.io/assets/prince-developz-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prince Developz — Colorful puzzle games">
+  <meta name="twitter:description" content="Free, colorful Android puzzle games made by Prince Developz.">
+  <meta name="twitter:image" content="https://uniqueprince02.github.io/assets/prince-developz-logo.png">
+  <title>Prince Developz — Colorful puzzle games</title>
+  <link rel="icon" href="assets/prince-developz-logo.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <p class="eyebrow">Mobile puzzle games</p>
-      <h1 id="dev" class="brand-heading">
-        <img class="brand-logo" src="assets/prince-developz-logo.png" alt="Prince Developz" width="3264" height="1169">
-      </h1>
-      <p class="hero-copy">Free, fun, and colorful games made for Android.</p>
-    </header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Prince Developz home">
+        <img src="assets/prince-developz-logo.png" alt="" width="148" height="53">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#games">Games</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <section aria-label="Our games">
-      <div id="apps" class="app-grid"></div>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Independent Android game developer</p>
+          <h1>A little color.<br><span>A lot of fun.</span></h1>
+          <p class="hero-description">Free, colorful puzzle games made to brighten your break and keep your brain busy.</p>
+          <a class="button button-primary" href="#games">See our games <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="floating-tile tile-purple">P</div>
+          <div class="floating-tile tile-yellow">✦</div>
+          <div class="floating-tile tile-teal">●</div>
+          <img src="assets/pouvo-colour-sort-icon.png" alt="">
+          <span class="spark spark-one">✦</span>
+          <span class="spark spark-two">✦</span>
+          <span class="spark spark-three">✧</span>
+        </div>
+      </div>
     </section>
 
-    <footer>
-      <nav aria-label="Footer links">
+    <section class="games-section section-wrap" id="games">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Pick your next puzzle</p>
+          <h2>Games to get lost in</h2>
+        </div>
+        <span class="heading-spark" aria-hidden="true">✳</span>
+      </div>
+      <div id="apps" class="app-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+      <div class="about-card">
+        <div class="about-icon" aria-hidden="true">✦</div>
+        <div>
+          <p class="eyebrow">The person behind the puzzles</p>
+          <h2>About Prince Developz</h2>
+          <p>Prince Developz is an independent developer making free, colorful Android puzzle games. Each game is made to be easy to pick up, satisfying to play, and fun to come back to.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div class="contact-card">
+        <div>
+          <p class="eyebrow">Questions, ideas, or just hello?</p>
+          <h2>Let’s talk games.</h2>
+        </div>
+        <a class="button button-light" href="mailto:uniqueprince0002@gmail.com">Email Prince Developz <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="index.html">Prince Developz <span>© <span id="year"></span></span></a>
+      <nav aria-label="Footer navigation">
         <a href="privacy.html">Privacy Policy</a>
         <a href="support.html">Help &amp; Support</a>
-        <a href="config.json">Config JSON</a>
       </nav>
-      <p>Need help? <a id="mail-link" href="mailto:uniqueprince0002@gmail.com"><span id="mail">uniqueprince0002@gmail.com</span></a></p>
-    </footer>
-  </main>
+    </div>
+  </footer>
 
   <script>
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
     })[character]);
 
-    fetch("site.json?v=" + Date.now(), {cache: "no-store"})
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    fetch("site.json", {cache: "no-cache"})
       .then((response) => {
-        if (!response.ok) throw new Error("Could not load site settings");
+        if (!response.ok) throw new Error("Could not load game settings");
         return response.json();
       })
       .then((settings) => {
-        document.title = settings.developerName + " Games";
-        document.getElementById("mail").textContent = settings.email;
-        document.getElementById("mail-link").href = "mailto:" + settings.email;
         document.getElementById("apps").innerHTML = settings.apps.map((app) => `
-          <article class="card">
-            <img class="app-icon" src="${escapeHtml(app.icon)}" alt="${escapeHtml(app.name)} app icon" width="76" height="76">
-            <h2>${escapeHtml(app.name)}</h2>
-            <p>${escapeHtml(app.description || "")}</p>
-            ${app.playUrl
-              ? `<a class="btn" href="${escapeHtml(app.playUrl)}">Get it on Google Play</a>`
-              : `<span class="status">Coming soon on Google Play</span>`}
+          <article class="game-card">
+            <div class="game-content">
+              <div class="game-title-row">
+                <img class="app-icon" src="${escapeHtml(app.icon)}" alt="" width="56" height="56" loading="lazy">
+                <h3>${escapeHtml(app.name)}</h3>
+              </div>
+              <p class="game-description">${escapeHtml(app.description)}</p>
+              ${app.playUrl
+                ? `<a class="button button-primary store-button" href="${escapeHtml(app.playUrl)}" target="_blank" rel="noopener noreferrer">Get it on Google Play <span aria-hidden="true">↗</span></a>`
+                : `<span class="store-placeholder">Google Play link coming soon</span>`}
+            </div>
           </article>
         `).join("");
       })
       .catch(() => {
         document.getElementById("apps").innerHTML =
-          '<p class="muted">Game information is temporarily unavailable.</p>';
+          '<p class="load-error">Game details are temporarily unavailable. Please try again later.</p>';
       });
   </script>
 </body>
