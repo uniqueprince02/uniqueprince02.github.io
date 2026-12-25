@@ -26,6 +26,7 @@
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#games">Games</a>
+        <a href="#apps-tools">Apps &amp; Tools</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -36,7 +37,7 @@
     <section class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Independent Android game developer</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Android games &amp; apps</p>
           <h1>A little color.<br><span>A lot of fun.</span></h1>
           <p class="hero-description">Free, colorful puzzle games made to brighten your break and keep your brain busy.</p>
           <a class="button button-primary" href="#games">See our games <span aria-hidden="true">↓</span></a>
@@ -63,7 +64,18 @@
         </div>
         <span class="heading-spark" aria-hidden="true">✳</span>
       </div>
-      <div id="apps" class="app-grid" aria-live="polite"></div>
+      <div id="games-grid" class="app-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="tools-section section-wrap" id="apps-tools">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">More from Prince Developz</p>
+          <h2>Apps &amp; Tools</h2>
+        </div>
+        <span class="heading-spark" aria-hidden="true">✳</span>
+      </div>
+      <div id="tools-grid" class="app-grid" aria-live="polite"></div>
     </section>
 
     <section class="about-section section-wrap" id="about">
@@ -111,7 +123,7 @@
         return response.json();
       })
       .then((settings) => {
-        document.getElementById("apps").innerHTML = settings.apps.map((app) => `
+        const renderCards = (apps) => apps.map((app) => `
           <article class="game-card">
             <div class="game-content">
               <div class="game-title-row">
@@ -128,10 +140,15 @@
             </div>
           </article>
         `).join("");
+        document.getElementById("games-grid").innerHTML =
+          renderCards(settings.apps.filter((app) => app.category === "game"));
+        document.getElementById("tools-grid").innerHTML =
+          renderCards(settings.apps.filter((app) => app.category === "tool"));
       })
       .catch(() => {
-        document.getElementById("apps").innerHTML =
-          '<p class="load-error">Game details are temporarily unavailable. Please try again later.</p>';
+        const error = '<p class="load-error">App details are temporarily unavailable. Please try again later.</p>';
+        document.getElementById("games-grid").innerHTML = error;
+        document.getElementById("tools-grid").innerHTML = error;
       });
   </script>
 </body>

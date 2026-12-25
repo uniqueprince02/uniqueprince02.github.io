@@ -196,6 +196,7 @@ h1 span {
 
 .section-wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 .games-section { padding-top: 76px; }
+.tools-section { padding-top: 70px; }
 .section-heading {
   display: flex;
   align-items: end;
@@ -374,6 +375,7 @@ h2 {
   .tile-purple { left: 16%; }
   .tile-yellow { right: 12%; bottom: 30px; }
   .games-section { padding-top: 58px; }
+  .tools-section { padding-top: 58px; }
   .app-grid { grid-template-columns: 1fr; gap: 17px; }
   .game-content { padding: 20px; }
   .game-description { min-height: 0; }
@@ -387,8 +389,9 @@ h2 {
 }
 
 @media (max-width: 380px) {
-  .main-nav { gap: 12px; }
-  .main-nav a { font-size: 11px; }
+  .brand img { width: 100px; }
+  .main-nav { gap: 8px; }
+  .main-nav a { font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
