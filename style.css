@@ -28,6 +28,19 @@ body {
 }
 
 .hero { margin-bottom: 28px; }
+.brand-heading {
+  max-width: 760px;
+  margin: 6px 0 14px;
+  line-height: 0;
+}
+.brand-logo {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
 .eyebrow {
   margin: 0 0 6px;
   color: var(--gold);

@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0E1330">
   <title>Prince Developz Games</title>
+  <link rel="icon" href="assets/prince-developz-logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="wrap">
     <header class="hero">
       <p class="eyebrow">Mobile puzzle games</p>
-      <h1 id="dev">Prince Developz Games</h1>
+      <h1 id="dev" class="brand-heading">
+        <img class="brand-logo" src="assets/prince-developz-logo.png" alt="Prince Developz" width="3264" height="1169">
+      </h1>
       <p class="hero-copy">Free, fun, and colorful games made for Android.</p>
     </header>
 
@@ -40,7 +43,6 @@
         return response.json();
       })
       .then((settings) => {
-        document.getElementById("dev").textContent = settings.developerName + " Games";
         document.title = settings.developerName + " Games";
         document.getElementById("mail").textContent = settings.email;
         document.getElementById("mail-link").href = "mailto:" + settings.email;
