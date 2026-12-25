@@ -233,7 +233,13 @@ h2 {
   border-radius: 16px;
 }
 .game-title-row h3 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
-.game-description { min-height: 72px; margin: 15px 0 20px; color: var(--muted); font-size: 14px; }
+.game-description { min-height: 72px; margin: 15px 0 12px; color: var(--muted); font-size: 14px; }
+.release-label {
+  margin: 0 0 16px;
+  color: #d3b9ff;
+  font-size: 12px;
+  font-weight: 750;
+}
 .store-button { min-height: 44px; padding: 10px 15px; font-size: 13px; }
 .store-placeholder {
   min-height: 40px;

@@ -13,6 +13,27 @@
       "description": "A cheerful tap-to-blast polar puzzle game with specials, obstacles, characters, and 100 levels.",
       "icon": "assets/polar-blast-icon.png",
       "playUrl": ""
+    },
+    {
+      "name": "Dakhale",
+      "description": "An on-device document workspace for viewing, scanning, editing, compressing, converting, and OCR.",
+      "icon": "assets/dakhale-icon.png",
+      "downloadUrl": "https://github.com/uniqueprince02/Dakhale/releases/download/v2.1.17/dakhale-2.1.17-1047.apk",
+      "releaseLabel": "Latest release: v2.1.17"
+    },
+    {
+      "name": "Snapwisp",
+      "description": "An offline screenshot manager that lets you choose how long captures stay before automatic deletion, with on-device OCR search.",
+      "icon": "assets/snapwisp-icon.png",
+      "downloadUrl": "https://github.com/uniqueprince02/Snapwisp/releases/download/debug-apk-build-7-1/snapwisp-debug-build-7.apk",
+      "releaseLabel": "Latest release: Debug build #7"
+    },
+    {
+      "name": "Dhaari",
+      "description": "A student roadmap and education guide for India, starting with Karnataka. Explore pathways, skills, exams, and institutions.",
+      "icon": "assets/dhaari-icon.png",
+      "downloadUrl": "https://github.com/uniqueprince02/Dhaari/releases/download/debug-apk-build-5-1/dhaari-debug-build-5.apk",
+      "releaseLabel": "Latest release: Debug build #5 (v1.0.4)"
     }
   ]
 }

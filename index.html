@@ -119,9 +119,12 @@
                 <h3>${escapeHtml(app.name)}</h3>
               </div>
               <p class="game-description">${escapeHtml(app.description)}</p>
-              ${app.playUrl
-                ? `<a class="button button-primary store-button" href="${escapeHtml(app.playUrl)}" target="_blank" rel="noopener noreferrer">Get it on Google Play <span aria-hidden="true">↗</span></a>`
-                : `<span class="store-placeholder">Google Play link coming soon</span>`}
+              ${app.releaseLabel ? `<p class="release-label">${escapeHtml(app.releaseLabel)}</p>` : ""}
+              ${app.downloadUrl
+                ? `<a class="button button-primary store-button" href="${escapeHtml(app.downloadUrl)}" download>Download latest APK <span aria-hidden="true">↓</span></a>`
+                : app.playUrl
+                  ? `<a class="button button-primary store-button" href="${escapeHtml(app.playUrl)}" target="_blank" rel="noopener noreferrer">Get it on Google Play <span aria-hidden="true">↗</span></a>`
+                  : `<span class="store-placeholder">Download link coming soon</span>`}
             </div>
           </article>
         `).join("");
