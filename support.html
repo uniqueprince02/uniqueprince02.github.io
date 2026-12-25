@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0E1330">
+  <title>Help &amp; Support</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Help &amp; Support</h1>
+    <p class="hero-copy">Get help with any Prince Developz game.</p>
+
+    <section class="card">
+      <h2>Report a problem</h2>
+      <p>Please include the app name, your Android version, and a short description of the issue.</p>
+      <a class="btn" id="mail-link" href="mailto:uniqueprince0002@gmail.com">Email Support</a>
+    </section>
+
+    <section class="card">
+      <h2>Common questions</h2>
+      <h3>How do I restore my progress?</h3>
+      <p>Game progress is saved on your device. Keeping the app installed preserves it.</p>
+      <h3>How do I remove ad-related identifiers?</h3>
+      <p>Open Android Settings, then Google, Ads or Privacy, and reset or delete your advertising ID.</p>
+      <h3>How do I delete game data?</h3>
+      <p>Open Android Settings, choose Apps, select the game, open Storage, and choose Clear data.</p>
+    </section>
+
+    <footer>
+      <nav aria-label="Footer links">
+        <a href="index.html">Games</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="config.json">Config JSON</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    fetch("site.json?v=" + Date.now(), {cache: "no-store"})
+      .then((response) => response.json())
+      .then((settings) => {
+        document.title = "Help & Support - " + settings.developerName;
+        document.getElementById("mail-link").href = "mailto:" + settings.email;
+      });
+  </script>
+</body>
+</html>

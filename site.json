@@ -2,7 +2,15 @@
   "developerName": "Prince Developz",
   "email": "uniqueprince0002@gmail.com",
   "apps": [
-    { "name": "Pouvo Color Sort", "playUrl": "" }
-    { "name": "Polar Blast", "playUrl": "" }
+    {
+      "name": "Pouvo Colour Sort",
+      "description": "A tactile offline color-sorting puzzle with solvable levels, color-blind symbols, boosters, and smooth pouring animations.",
+      "playUrl": ""
+    },
+    {
+      "name": "Polar Blast",
+      "description": "A cheerful tap-to-blast polar puzzle game with specials, obstacles, characters, and 100 levels.",
+      "playUrl": ""
+    }
   ]
 }
