@@ -56,17 +56,14 @@ h2 { font-size: 23px; line-height: 1.2; margin: 18px 0 8px; }
 }
 
 .card p { min-height: 78px; color: var(--muted); margin: 0 0 20px; }
-.card-mark {
-  width: 54px;
-  height: 54px;
-  display: grid;
-  place-items: center;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--gold), var(--orange));
-  color: #17192c;
-  font-size: 25px;
-  font-weight: 900;
-  box-shadow: 0 7px 20px #ff9e0060;
+.app-icon {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border: 1px solid #ffffff35;
+  border-radius: 19px;
+  box-shadow: 0 7px 20px #080b1f70;
 }
 
 a { color: var(--gold); }
