@@ -8,4 +8,4 @@ Privacy policy + app-ads.txt + admin panel (config.json) for your Android games.
 4. Settings > Pages > Deploy from a branch > `main` > Save.
 5. Your links: `https://YOUR-USERNAME.github.io`, `/privacy.html`, `/app-ads.txt`, `/config.json`.
 
-**Admin panel:** edit `config.json` to turn ads on/off or change how often interstitial ads show. The app reads it every time it opens.
+**Remote ads control:** `config.json` is the shared ads configuration for Pouvo Colour Sort and Polar Blast. Point both games at `https://uniqueprince02.github.io/config.json`; editing this file controls ads in both games the next time each app fetches the settings. `adsEnabled` turns ads on or off, while `interstitialEvery`, `interstitialMinGapSec`, and `firstInterstitialLevel` control interstitial frequency and timing. Both games must implement fetching and honoring these fields for remote control to take effect.
